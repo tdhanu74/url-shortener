@@ -1,0 +1,24 @@
+{
+  "name": "url-shortner",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.27.0",
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.2.0",
+    "better-sqlite3": "^12.6.0",
+    "express": "^5.2.1",
+    "sqlite3": "^5.1.7",
+    "typescript": "^5.9.3"
+  },
+  "dev-dependencies": {
+    "@types/node": "^25.0.7",
+    "@types/express": "^5.0.6"
+  }
+}
