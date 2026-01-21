@@ -1,5 +1,5 @@
 import { prisma } from "../util/client";
-import { encode } from "../util/base62";
+import { encode, decode } from "../util/base62";
 import NotFoundError from "../error/not-found";
 
 export const shorten = async (url: string) => {
@@ -26,9 +26,10 @@ export const shorten = async (url: string) => {
 };
 
 export const resolve = async (url: string) => {
+  const id = decode(url);
   const decoded = await prisma.url.findUnique({
     where: {
-      shorten: url,
+      id: id,
     },
   });
   if (decoded) {

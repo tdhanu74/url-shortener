@@ -1,12 +1,11 @@
 import express from "express";
-import { shorten, resolve } from "../service/service";
+import { shorten, resolve } from "../service/url";
 
 const route = express.Router();
 
 route.get("/:path", async (req, res) => {
   try {
     const url = await resolve(req.params.path);
-    console.log(url);
     res.status(200).send({ url });
   } catch (e) {
     if (e.code == "ERR_NOT_FOUND") {

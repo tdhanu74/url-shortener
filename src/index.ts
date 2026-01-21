@@ -10,7 +10,7 @@ dotenv.config({ path: ".env" });
 getCounter();
 
 const app = express();
-const limiter = new rateLimit({
+const limiter = rateLimit({
   windowMs: 1 * 60 * 1000,
   limit: 20,
   legacyHeaders: false,
