@@ -13,5 +13,4 @@ datasource db {
 model Url {
   id BigInt @id @default(autoincrement())
   url String @unique
-  shorten String
 }

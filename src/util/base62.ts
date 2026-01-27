@@ -22,7 +22,7 @@ export const decode = (str: string) => {
   }
   while (str != "") {
     result = result * 62n;
-    result += base62.indexOf(str.charAt(0));
+    result += BigInt(base62.indexOf(str.charAt(0)));
     str = str.substring(1);
   }
 

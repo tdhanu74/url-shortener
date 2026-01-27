@@ -9,9 +9,8 @@ async function main() {
     where: { url: "www.google.com" },
     update: {},
     create: {
-      id: 100000000,
+      id: 100000000n,
       url: "www.google.com",
-      shorten: encode(100000000),
     },
   });
   console.log({ google });

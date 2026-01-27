@@ -11,28 +11,25 @@ export const shorten = async (url: string) => {
       },
     });
     if (exists) {
+      const shorten = encode(exists.id);
       logger
-        .child({ shorten: url })
-        .info(
-          `Resolving ${url} to already existing string -> ${exists.shorten}`,
-        );
-      return exists.shorten;
+        .child({ url: url })
+        .info(`Resolving ${url} to already existing string -> ${shorten}`);
+      return shorten;
     } else {
-      const shorten = encode(global.counter);
       const created = await prisma.url.create({
         data: {
-          id: global.counter++,
           url: url,
-          shorten: shorten,
         },
       });
+      const shorten = encode(created.id);
       logger
-        .child({ shorten: url })
-        .info(`Shortening ${url} to string -> ${created.shorten}`);
-      return created.shorten;
+        .child({ url: url })
+        .info(`Shortening ${url} to string -> ${shorten}`);
+      return shorten;
     }
   } catch (e) {
-    logger.child({ url: url, counter: global.counter }).error(e);
+    logger.child({ url: url }).error(e);
   }
 };
 
