@@ -7,11 +7,12 @@ This project is built using modern backend technologies and is suitable for lear
 
 ## 🚀 Features
 
-- ✂️ Shorten long URLs
-- 🔗 Redirect short URLs to original links
-- 🛠️ Clean backend architecture
-- ⚡ Fast and lightweight
-- 📦 Easy to set up and deploy
+- Shorten long URLs
+- Redirect short URLs to original links
+- Clean backend architecture
+- Fast and lightweight
+- Easy to set up and deploy
+- Made for decentralized systems
 
 ---
 
@@ -59,8 +60,7 @@ PORT=3000
 Run Prisma setup:
 
 ```bash
-pnpm prisma generate
-pnpm prisma migrate dev
+pnpm prisma-init
 ```
 
 ---
@@ -84,11 +84,13 @@ http://localhost:3000
 ### ➕ Create Short URL
 
 **Endpoint**
+
 ```
-POST /api/shorten
+POST /shorten
 ```
 
 **Request Body**
+
 ```json
 {
   "url": "https://example.com/very/long/url"
@@ -96,10 +98,10 @@ POST /api/shorten
 ```
 
 **Response**
+
 ```json
 {
-  "shortUrl": "http://localhost:3000/abc123",
-  "originalUrl": "https://example.com/very/long/url"
+  "url": "http://localhost:3000/abc123"
 }
 ```
 
@@ -113,7 +115,15 @@ Open the short URL in your browser:
 http://localhost:3000/abc123
 ```
 
-You will be redirected to the original URL.
+Returns original URL
+
+**Response**
+
+```json
+{
+  "id": "https://example.com/very/long/url"
+}
+```
 
 ---
 
@@ -147,17 +157,3 @@ Contributions are welcome!
 3. Commit your changes
 4. Push to your fork
 5. Open a Pull Request
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
----
-
-## 👤 Author
-
-**Tanmay Dhanu**  
-GitHub: https://github.com/tdhanu74  
-Repository: https://github.com/tdhanu74/url-shortener
